@@ -20,11 +20,10 @@ class CompositeVerificationKeyParser {
         .filter(Optional::isPresent)
         .map(Optional::get)
         .findFirst()
-        .orElseThrow(
-            () ->
-                new IllegalArgumentException(
-                    "Could not parse verification key <%s>"
-                        .formatted(conceal(serializedVerificationKey))));
+        .orElseThrow(() ->
+            new IllegalArgumentException(
+                "Could not parse verification key <%s>"
+                    .formatted(conceal(serializedVerificationKey))));
   }
 
   private String conceal(String serializedVerificationKey) {
